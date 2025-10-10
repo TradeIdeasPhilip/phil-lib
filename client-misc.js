@@ -3,7 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AnimationLoop = void 0;
 exports.getById = getById;
 exports.selectorQueryAll = selectorQueryAll;
+exports.querySelectorAll = querySelectorAll;
 exports.selectorQuery = selectorQuery;
+exports.querySelector = querySelector;
 exports.loadDateTimeLocal = loadDateTimeLocal;
 exports.getBlobFromCanvas = getBlobFromCanvas;
 exports.getAudioBalanceControl = getAudioBalanceControl;
@@ -39,8 +41,21 @@ function selectorQueryAll(selector, ty, min = 1, max = Infinity, start = documen
     }
     return result;
 }
+function querySelectorAll(selector, ty, min = 1, max = Infinity, start = document) {
+    const result = [];
+    start.querySelectorAll(selector).forEach((element) => {
+        result.push((0, misc_js_1.assertClass)(element, ty));
+    });
+    if (result.length < min || result.length > max) {
+        throw new Error(`Expecting "${selector}" to return [${min} - ${max}] instances of ${ty.name}, found ${result.length}.`);
+    }
+    return result;
+}
 function selectorQuery(selector, ty, start = document) {
     return selectorQueryAll(selector, ty, 1, 1, start)[0];
+}
+function querySelector(selector, ty, start = document) {
+    return querySelectorAll(selector, ty, 1, 1, start)[0];
 }
 function loadDateTimeLocal(input, dateAndTime, truncateTo = "milliseconds") {
     let truncateBy;
