@@ -1,42 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.countMap = exports.Random = exports.phi = exports.radiansPerDegree = exports.degreesPerRadian = exports.FULL_CIRCLE = exports.FIGURE_SPACE = exports.NON_BREAKING_SPACE = exports.MIN_DATE = exports.MAX_DATE = exports.csvStringToArray = void 0;
-exports.assertClass = assertClass;
-exports.assertNonNullable = assertNonNullable;
-exports.sleep = sleep;
-exports.testXml = testXml;
-exports.parseXml = parseXml;
-exports.followPath = followPath;
-exports.getAttribute = getAttribute;
-exports.parseFloatX = parseFloatX;
-exports.parseIntX = parseIntX;
-exports.parseTimeT = parseTimeT;
-exports.pickAny = pickAny;
-exports.pick = pick;
-exports.take = take;
-exports.filterMap = filterMap;
-exports.makePromise = makePromise;
-exports.dateIsValid = dateIsValid;
-exports.angleBetween = angleBetween;
-exports.positiveModulo = positiveModulo;
-exports.rotateArray = rotateArray;
-exports.rectUnion = rectUnion;
-exports.rectAddPoint = rectAddPoint;
-exports.dateToFileName = dateToFileName;
-exports.lerp = lerp;
-exports.assertFinite = assertFinite;
-exports.shuffleArray = shuffleArray;
-exports.zip = zip;
-exports.count = count;
-exports.initializedArray = initializedArray;
-exports.sum = sum;
-exports.makeLinear = makeLinear;
-exports.makeBoundedLinear = makeBoundedLinear;
-exports.polarToRectangular = polarToRectangular;
-exports.permutations = permutations;
-exports.gcd = gcd;
-exports.lcm = lcm;
-function assertClass(item, ty, notes = "Assertion Failed.") {
+export function assertClass(item, ty, notes = "Assertion Failed.") {
     const failed = (typeFound) => {
         throw new Error(`${notes}  Expected type:  ${ty.name}.  Found type:  ${typeFound}.`);
     };
@@ -54,18 +16,24 @@ function assertClass(item, ty, notes = "Assertion Failed.") {
     }
     throw new Error("wtf");
 }
-function assertNonNullable(value) {
+export function assertNonNullable(value) {
     if (value === undefined || value === null) {
         throw new Error("wtf");
     }
     return value;
 }
-function sleep(ms) {
+export function only(source) {
+    if (source.length != 1) {
+        throw new Error("wtf");
+    }
+    return source[0];
+}
+export function sleep(ms) {
     return new Promise((resolve) => {
         setTimeout(resolve, ms);
     });
 }
-function testXml(xmlStr) {
+export function testXml(xmlStr) {
     const parser = new DOMParser();
     const dom = parser.parseFromString(xmlStr, "application/xml");
     for (const element of Array.from(dom.querySelectorAll("parsererror"))) {
@@ -75,7 +43,7 @@ function testXml(xmlStr) {
     }
     return { parsed: dom };
 }
-function parseXml(bytes) {
+export function parseXml(bytes) {
     if (bytes === undefined) {
         return undefined;
     }
@@ -84,7 +52,7 @@ function parseXml(bytes) {
         return parsed?.documentElement;
     }
 }
-function followPath(from, ...path) {
+export function followPath(from, ...path) {
     for (const transition of path) {
         if (from === undefined) {
             return undefined;
@@ -104,7 +72,7 @@ function followPath(from, ...path) {
     }
     return from;
 }
-function getAttribute(attributeName, from, ...path) {
+export function getAttribute(attributeName, from, ...path) {
     from = followPath(from, ...path);
     if (from === undefined) {
         return undefined;
@@ -114,7 +82,7 @@ function getAttribute(attributeName, from, ...path) {
     }
     return from.getAttribute(attributeName) ?? undefined;
 }
-function parseFloatX(source) {
+export function parseFloatX(source) {
     if (source === undefined || source === null) {
         return undefined;
     }
@@ -126,7 +94,7 @@ function parseFloatX(source) {
         return undefined;
     }
 }
-function parseIntX(source) {
+export function parseIntX(source) {
     const result = parseFloatX(source);
     if (result === undefined) {
         return undefined;
@@ -140,7 +108,7 @@ function parseIntX(source) {
         return result;
     }
 }
-function parseTimeT(source) {
+export function parseTimeT(source) {
     if (typeof source === "string") {
         source = parseIntX(source);
     }
@@ -152,7 +120,7 @@ function parseTimeT(source) {
     }
     return new Date(source * 1000);
 }
-const csvStringToArray = (data) => {
+export const csvStringToArray = (data) => {
     const re = /(,|\r?\n|\r|^)(?:"([^"]*(?:""[^"]*)*)"|([^,\r\n]*))/gi;
     const result = [[]];
     let matches;
@@ -163,8 +131,7 @@ const csvStringToArray = (data) => {
     }
     return result;
 };
-exports.csvStringToArray = csvStringToArray;
-function pickAny(container) {
+export function pickAny(container) {
     const first = container.values().next();
     if (first.done) {
         return undefined;
@@ -173,13 +140,13 @@ function pickAny(container) {
         return first.value;
     }
 }
-function pick(array) {
+export function pick(array) {
     if (array.length == 0) {
         throw new Error("wtf");
     }
     return array[(Math.random() * array.length) | 0];
 }
-function take(array) {
+export function take(array) {
     if (array.length < 1) {
         throw new Error("wtf");
     }
@@ -187,7 +154,7 @@ function take(array) {
     const removed = array.splice(index, 1);
     return removed[0];
 }
-function filterMap(input, transform) {
+export function filterMap(input, transform) {
     const result = [];
     input.forEach((input, index) => {
         const possibleElement = transform(input, index);
@@ -197,7 +164,7 @@ function filterMap(input, transform) {
     });
     return result;
 }
-function makePromise() {
+export function makePromise() {
     let resolve;
     let reject;
     const promise = new Promise((resolve1, reject1) => {
@@ -206,34 +173,34 @@ function makePromise() {
     });
     return { promise, resolve, reject };
 }
-exports.MAX_DATE = new Date(8640000000000000);
-exports.MIN_DATE = new Date(-8640000000000000);
-function dateIsValid(date) {
+export const MAX_DATE = new Date(8640000000000000);
+export const MIN_DATE = new Date(-8640000000000000);
+export function dateIsValid(date) {
     return isFinite(date.getTime());
 }
-exports.NON_BREAKING_SPACE = "\xa0";
-exports.FIGURE_SPACE = "\u2007";
-exports.FULL_CIRCLE = 2 * Math.PI;
-exports.degreesPerRadian = 360 / exports.FULL_CIRCLE;
-exports.radiansPerDegree = exports.FULL_CIRCLE / 360;
-exports.phi = (1 + Math.sqrt(5)) / 2;
-function angleBetween(angle1, angle2) {
-    const angle1p = positiveModulo(angle1, exports.FULL_CIRCLE);
-    const angle2p = positiveModulo(angle2, exports.FULL_CIRCLE);
+export const NON_BREAKING_SPACE = "\xa0";
+export const FIGURE_SPACE = "\u2007";
+export const FULL_CIRCLE = 2 * Math.PI;
+export const degreesPerRadian = 360 / FULL_CIRCLE;
+export const radiansPerDegree = FULL_CIRCLE / 360;
+export const phi = (1 + Math.sqrt(5)) / 2;
+export function angleBetween(angle1, angle2) {
+    const angle1p = positiveModulo(angle1, FULL_CIRCLE);
+    const angle2p = positiveModulo(angle2, FULL_CIRCLE);
     let difference = angle2p - angle1p;
-    const maxDifference = exports.FULL_CIRCLE / 2;
+    const maxDifference = FULL_CIRCLE / 2;
     if (difference > maxDifference) {
-        difference -= exports.FULL_CIRCLE;
+        difference -= FULL_CIRCLE;
     }
     else if (difference < -maxDifference) {
-        difference += exports.FULL_CIRCLE;
+        difference += FULL_CIRCLE;
     }
     if (Math.abs(difference) > maxDifference) {
         throw new Error("wtf");
     }
     return difference;
 }
-function positiveModulo(numerator, denominator) {
+export function positiveModulo(numerator, denominator) {
     const simpleAnswer = numerator % denominator;
     if (simpleAnswer < 0) {
         return simpleAnswer + Math.abs(denominator);
@@ -242,7 +209,7 @@ function positiveModulo(numerator, denominator) {
         return simpleAnswer;
     }
 }
-function rotateArray(input, by) {
+export function rotateArray(input, by) {
     if ((by | 0) != by) {
         throw new Error(`invalid input: ${by}`);
     }
@@ -254,7 +221,7 @@ function rotateArray(input, by) {
         return [...input.slice(by), ...input.slice(0, by)];
     }
 }
-class Random {
+export class Random {
     constructor() {
         throw new Error("wtf");
     }
@@ -372,8 +339,7 @@ class Random {
         }
     }
 }
-exports.Random = Random;
-function rectUnion(r1, r2) {
+export function rectUnion(r1, r2) {
     const x = Math.min(r1.x, r2.x);
     const y = Math.min(r1.y, r2.y);
     const right = Math.max(r1.x + r1.width, r2.x + r2.width);
@@ -382,10 +348,10 @@ function rectUnion(r1, r2) {
     const height = bottom - y;
     return { x, y, width, height };
 }
-function rectAddPoint(r, x, y) {
+export function rectAddPoint(r, x, y) {
     return rectUnion(r, { x, y, width: 0, height: 0 });
 }
-function dateToFileName(date) {
+export function dateToFileName(date) {
     if (isNaN(date.getTime())) {
         return "0000⸱00⸱00 00⦂00⦂00";
     }
@@ -401,24 +367,24 @@ function dateToFileName(date) {
             .padStart(2, "0")}`;
     }
 }
-function lerp(at0, at1, where) {
+export function lerp(at0, at1, where) {
     return at0 + (at1 - at0) * where;
 }
-function assertFinite(...values) {
+export function assertFinite(...values) {
     values.forEach((value) => {
         if (!Number.isFinite(value)) {
             throw new Error("wtf");
         }
     });
 }
-function shuffleArray(array) {
+export function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [array[i], array[j]] = [array[j], array[i]];
     }
     return array;
 }
-function* zip(...toZip) {
+export function* zip(...toZip) {
     const iterators = toZip.map((i) => i[Symbol.iterator]());
     while (true) {
         const results = iterators.map((i) => i.next());
@@ -428,29 +394,29 @@ function* zip(...toZip) {
         yield results.map(({ value }) => value);
     }
 }
-function* count(start = 0, end = Infinity, step = 1) {
+export function* count(start = 0, end = Infinity, step = 1) {
     for (let i = start; i < end; i += step) {
         yield i;
     }
 }
-function initializedArray(count, callback) {
+export function initializedArray(count, callback) {
     const result = [];
     for (let i = 0; i < count; i++) {
         result.push(callback(i));
     }
     return result;
 }
-exports.countMap = initializedArray;
-function sum(items) {
+export const countMap = initializedArray;
+export function sum(items) {
     return items.reduce((accumulator, current) => accumulator + current, 0);
 }
-function makeLinear(x1, y1, x2, y2) {
+export function makeLinear(x1, y1, x2, y2) {
     const slope = (y2 - y1) / (x2 - x1);
     return function (x) {
         return (x - x1) * slope + y1;
     };
 }
-function makeBoundedLinear(x1, y1, x2, y2) {
+export function makeBoundedLinear(x1, y1, x2, y2) {
     if (x2 < x1) {
         [x1, y1, x2, y2] = [x2, y2, x1, y1];
     }
@@ -467,10 +433,10 @@ function makeBoundedLinear(x1, y1, x2, y2) {
         }
     };
 }
-function polarToRectangular(r, θ) {
+export function polarToRectangular(r, θ) {
     return { x: Math.cos(θ) * r, y: Math.sin(θ) * r };
 }
-function* permutations(toPermute, prefix = []) {
+export function* permutations(toPermute, prefix = []) {
     if (toPermute.length == 0) {
         yield prefix;
     }
@@ -486,13 +452,13 @@ function* permutations(toPermute, prefix = []) {
         }
     }
 }
-function gcd(a, b) {
+export function gcd(a, b) {
     if (!b) {
         return a;
     }
     return gcd(b, a % b);
 }
-function lcm(a, b) {
+export function lcm(a, b) {
     return (a * b) / gcd(a, b);
 }
 //# sourceMappingURL=misc.js.map

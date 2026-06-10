@@ -1,20 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AnimationLoop = void 0;
-exports.getById = getById;
-exports.selectorQueryAll = selectorQueryAll;
-exports.querySelectorAll = querySelectorAll;
-exports.selectorQuery = selectorQuery;
-exports.querySelector = querySelector;
-exports.loadDateTimeLocal = loadDateTimeLocal;
-exports.getBlobFromCanvas = getBlobFromCanvas;
-exports.getAudioBalanceControl = getAudioBalanceControl;
-exports.getHashInfo = getHashInfo;
-exports.createElementFromHTML = createElementFromHTML;
-exports.download = download;
-exports.getDataUrl = getDataUrl;
-const misc_js_1 = require("./misc.js");
-function getById(id, ty) {
+import { assertClass, makePromise } from "./misc.js";
+export function getById(id, ty) {
     const found = document.getElementById(id);
     if (!found) {
         throw new Error("Could not find element with id " + id + ".  Expected type:  " + ty.name);
@@ -31,33 +16,33 @@ function getById(id, ty) {
             ty.name);
     }
 }
-function selectorQueryAll(selector, ty, min = 1, max = Infinity, start = document) {
+export function selectorQueryAll(selector, ty, min = 1, max = Infinity, start = document) {
     const result = [];
     start.querySelectorAll(selector).forEach((element) => {
-        result.push((0, misc_js_1.assertClass)(element, ty));
+        result.push(assertClass(element, ty));
     });
     if (result.length < min || result.length > max) {
         throw new Error(`Expecting "${selector}" to return [${min} - ${max}] instances of ${ty.name}, found ${result.length}.`);
     }
     return result;
 }
-function querySelectorAll(selector, ty, min = 1, max = Infinity, start = document) {
+export function querySelectorAll(selector, ty, min = 1, max = Infinity, start = document) {
     const result = [];
     start.querySelectorAll(selector).forEach((element) => {
-        result.push((0, misc_js_1.assertClass)(element, ty));
+        result.push(assertClass(element, ty));
     });
     if (result.length < min || result.length > max) {
         throw new Error(`Expecting "${selector}" to return [${min} - ${max}] instances of ${ty.name}, found ${result.length}.`);
     }
     return result;
 }
-function selectorQuery(selector, ty, start = document) {
+export function selectorQuery(selector, ty, start = document) {
     return selectorQueryAll(selector, ty, 1, 1, start)[0];
 }
-function querySelector(selector, ty, start = document) {
+export function querySelector(selector, ty, start = document) {
     return querySelectorAll(selector, ty, 1, 1, start)[0];
 }
-function loadDateTimeLocal(input, dateAndTime, truncateTo = "milliseconds") {
+export function loadDateTimeLocal(input, dateAndTime, truncateTo = "milliseconds") {
     let truncateBy;
     switch (truncateTo) {
         case "minutes": {
@@ -80,8 +65,8 @@ function loadDateTimeLocal(input, dateAndTime, truncateTo = "milliseconds") {
     input.valueAsNumber =
         +dateAndTime - dateAndTime.getTimezoneOffset() * 60000 - truncateBy;
 }
-function getBlobFromCanvas(canvas) {
-    const { reject, resolve, promise } = (0, misc_js_1.makePromise)();
+export function getBlobFromCanvas(canvas) {
+    const { reject, resolve, promise } = makePromise();
     canvas.toBlob((blob) => {
         if (!blob) {
             reject(new Error("blob is null!"));
@@ -92,7 +77,7 @@ function getBlobFromCanvas(canvas) {
     });
     return promise;
 }
-function getAudioBalanceControl(audioElement) {
+export function getAudioBalanceControl(audioElement) {
     const audioContext = new AudioContext();
     const track = audioContext.createMediaElementSource(audioElement);
     const stereoNode = new StereoPannerNode(audioContext, { pan: 0 });
@@ -101,7 +86,7 @@ function getAudioBalanceControl(audioElement) {
         stereoNode.pan.value = balance;
     };
 }
-function getHashInfo() {
+export function getHashInfo() {
     const result = new Map();
     const hashString = /^#?(.*)$/.exec(location.hash.replace("+", "%20"))[1];
     const pairs = hashString.split("&");
@@ -115,12 +100,12 @@ function getHashInfo() {
     });
     return result;
 }
-function createElementFromHTML(htmlString, ty) {
+export function createElementFromHTML(htmlString, ty) {
     var div = document.createElement("div");
     div.innerHTML = htmlString.trim();
-    return (0, misc_js_1.assertClass)(div.firstChild, ty, "createElementFromHTML:");
+    return assertClass(div.firstChild, ty, "createElementFromHTML:");
 }
-function download(filename, text) {
+export function download(filename, text) {
     var pom = document.createElement("a");
     pom.setAttribute("href", "data:text/plain;charset=utf-8," + encodeURIComponent(text));
     pom.setAttribute("download", filename);
@@ -133,7 +118,7 @@ function download(filename, text) {
         pom.click();
     }
 }
-class AnimationLoop {
+export class AnimationLoop {
     onWake;
     constructor(onWake) {
         this.onWake = onWake;
@@ -151,8 +136,7 @@ class AnimationLoop {
         }
     }
 }
-exports.AnimationLoop = AnimationLoop;
-async function getDataUrl(url) {
+export async function getDataUrl(url) {
     const image = document.createElement("img");
     image.src = url;
     await image.decode();

@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.tclList = tclList;
-exports.tclUnitTest = tclUnitTest;
-const misc_1 = require("./misc");
+import { initializedArray } from "./misc";
 function encodeTclListElement(toEncode) {
     if (typeof toEncode === "string") {
         return tclQuote(toEncode);
@@ -20,7 +16,7 @@ function encodeTclListElement(toEncode) {
         return tclQuote(tclList(toEncode));
     }
 }
-function tclList(list) {
+export function tclList(list) {
     let result = "";
     for (const item of list) {
         if (result != "") {
@@ -162,11 +158,11 @@ function tclQuote(s) {
         return s;
     }
 }
-function tclUnitTest(additionalTestCases = []) {
+export function tclUnitTest(additionalTestCases = []) {
     const testCases = [
         ...additionalTestCases,
         {
-            source: String.fromCharCode(...(0, misc_1.initializedArray)(128, (i) => i)),
+            source: String.fromCharCode(...initializedArray(128, (i) => i)),
             notes: "all ASCII chars",
             expectedResult: "\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\b\\t\\n\\v\\f\\r\\x0e\\x0f\\x10\\x11\\x12\\x13\\x14\\x15\\x16\\x17\\x18\\x19\\x1a\\x1b\\x1c\\x1d\\x1e\\x1f\\ !\\\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz\\{|\\}~\\x7f",
         },
