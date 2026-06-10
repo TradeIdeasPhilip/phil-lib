@@ -1,8 +1,30 @@
 {
   "name": "phil-lib",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Blazingly fast TypeScript library for Node.js and the browser.",
+  "type": "module",
   "main": "index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./misc": {
+      "types": "./misc.d.ts",
+      "development": "./misc.ts",
+      "import": "./misc.js"
+    },
+    "./client-misc": {
+      "types": "./client-misc.d.ts",
+      "development": "./client-misc.ts",
+      "import": "./client-misc.js"
+    },
+    "./*": {
+      "types": "./*.d.ts",
+      "development": "./*.ts",
+      "import": "./*.js"
+    }
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
