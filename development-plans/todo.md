@@ -6,3 +6,23 @@ Split it better so typescript can give different ambient imports to different pa
 
 Use GitHub actions to do the build.
 The update process for the jsdoc web pages is particularly bad and works better in canvas-recorder-lib.
+
+## Problem with Exports
+
+I was having trouble importing things into the 7-pointed-stars project.
+The code worked fine if I typed the imports directly.
+But VS Code would not give me the normal help using auto complete or "quick fix".
+
+Here are some suggestions from Claude in that project:
+
+> phil-lib's packaging is also broken. Version 1.8.1 (commit 16aeefa in ../phil-lib) added an exports map whose "types" entries point at ./misc.d.ts, ./index.d.ts and so on. The package doesn't ship any .d.ts files. The regular TypeScript gets by because it falls back to the .ts file next to the .js. A stricter or newer tool can fail at exactly that step, so it may be what trips up the native preview. When you next work on phil-lib, either emit declarations when you publish, or point "types" at the .ts files. I'd add that to phil-lib's development-plans/todo.md.
+
+## Documentation for zip()
+
+Currently we show how to use a for/of loop with the output of zip().
+We can keep that but a better example would be `zip(whatever).forEach()`.
+There are a few examples of this that we can copy or reference in various repositories in my GitHub.
+
+(I don't think that Generator.forEach() existed when I first created `zip()`.  If it did, I wasn't aware of it.)
+
+The for/of loop still makes sense of you need an `await` or a `yield` inside the loop.  We can change the old example to include one of those, instead of removing it.
