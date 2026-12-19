@@ -35,3 +35,9 @@ My initial attempt was to catch anything that wasn't a valid number and return `
 This change should be documented thoroughly because it might cause a change in behavior of the program.
 This will be a _bug fix_, as it brings the code closer to the documentation and to what's in my head when I call these functions.
 I don't want to call it a breaking change, but it is something to be aware of.
+
+## Random from ../canvas-recorder
+
+Grab (and test) the latest `Random` class.
+That includes some changes to remove useless messages from the console while keeping the intended ones and not modifying any other functionality.
+That project is not under active development and I didn't want it's utility.ts to get lost.
